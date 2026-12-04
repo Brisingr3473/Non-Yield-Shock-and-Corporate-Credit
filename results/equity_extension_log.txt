@@ -1,0 +1,13 @@
+              overlap  max_level_difference    return_correlation 
+         2178.0000000             5.2898437             0.9999950 
+max_return_difference 
+            0.1190069 
+          date       prev      after
+88  2008-01-22 2008-01-21 2008-01-23
+229 2025-06-18 2025-06-17 2025-06-19
+full_conditional               se 
+      -0.4808127        0.1935376 
+        date return_diff event_endpoint
+1 2021-08-12   0.1190069          FALSE
+null device 
+          1 

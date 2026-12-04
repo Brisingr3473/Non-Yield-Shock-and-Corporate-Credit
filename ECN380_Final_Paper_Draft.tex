@@ -1,0 +1,476 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec,setspace,amsmath,booktabs,graphicx,xcolor}
+\usepackage[hidelinks,linktoc=all]{hyperref}
+\usepackage{fancyhdr}
+
+\fancypagestyle{titlefooter}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \fancyfoot[L]{\footnotesize
+    ECN 380: Seminar in Monetary Economics. Supervising instructor: Professor Xinchan Lu. AI was used to clean code, check mistakes and syntax, review grammar and structure in the paper, and identify research areas.}%
+}
+\hypersetup{pdftitle={Fed Non-Yield Shocks and Corporate Credit Spreads},
+  pdfauthor={Tarush Mayani},
+  pdfkeywords={FOMC announcements, monetary transmission, corporate credit spreads, non-yield shocks}}
+\IfFileExists{texgyretermes-regular.otf}{\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Latin Modern Roman}}}
+\doublespacing
+\title{Fed Non-Yield Shocks and Corporate Credit Spreads}
+\author{Tarush Mayani\\Grinnell College}
+\date{December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{titlefooter}
+
+\begin{abstract}
+\begin{singlespace}
+How do investment-grade corporate credit spreads move around Federal Reserve announcements when equities and currencies reprice beyond measured yield surprises? Across 230 announcements from 1997 to 2025, a one-standard-deviation positive Boehm--Kroner non-yield shock is associated with a 0.46\% decline in the corporate option-adjusted spread from the prior close through the following close (95\% interval for the decline, 0.14--0.79\%). Most of the estimated tightening appears at the following close. On 228 matched meetings, ordinary equity comovement predicts 0.61 basis points of cumulative tightening against 0.76 observed. Credit tightens less than predicted on announcement day and more at the following close. The cumulative difference is imprecise. The evidence places the repricing of a corporate borrowing benchmark alongside the better-documented equity response.
+
+\end{singlespace}
+\end{abstract}
+
+\begin{singlespace}
+\raggedright\noindent\textbf{Keywords}\enspace Monetary policy transmission, FOMC announcements, non-yield shocks, corporate credit spreads.
+
+\smallskip
+\noindent\textbf{JEL classification}\enspace E44, E52, G12.
+\end{singlespace}
+
+\clearpage
+\begin{singlespace}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\end{singlespace}
+\clearpage
+
+\section{Introduction}
+
+When equity prices rise around a Federal Reserve announcement and Treasury yields move little, what happens to the premium investors require to hold corporate debt? The answer matters for reading monetary transmission from market prices. A corporate treasurer seeking to refinance faces a Treasury benchmark plus a credit spread. Watching Treasury yields alone can miss a change in the second component.
+
+A structural model of risky debt gives a reason to expect spreads to narrow: higher firm asset values or lower asset volatility can reduce the probability of failing to repay, particularly for debt nearer default (Merton 1974). Equity gains therefore make the sign of the credit response plausible. They do not tell us its magnitude, when it appears in a reported credit index, or whether it exceeds the repricing that ordinarily accompanies stock returns. Investors could also require less compensation for bearing a given default risk, or for trading an illiquid bond.
+
+My contribution is to measure how much the secondary-market credit premium changes around these announcements and when that change enters the reported index. A favorable revision to repayment prospects predicts narrower spreads. The data also allow investors' required compensation for credit and liquidity risk to change.
+
+Across 230 meetings, a positive shock is associated with a 0.46\% cumulative decline in investment-grade OAS. The larger daily move occurs after the announcement-date close. To interpret its timing, I compare each day's spread response with the movement predicted by ordinary stock returns. The announcement-day shortfall in tightening partly offsets the following day's additional tightening. Over the two days combined, the estimated difference from ordinary equity comovement is small relative to its uncertainty.
+
+Section 2 relates this question to the literature. Sections 3 and 4 describe the data, clock-time mismatch and regressions. Section 5 compares the credit response with ordinary market movements. Appendix A reports sensitivity to event selection, controls, market conditions and credit quality. Section 6 considers what investors, issuers and policymakers can infer from these prices.
+
+\section{Related literature}
+
+\subsection{What information is in an FOMC announcement?}
+
+Monetary policy event studies begin by distinguishing news from decisions investors already expected. Kuttner (2001) uses federal funds futures to isolate surprises in the policy target. Gürkaynak, Sack, and Swanson (2005) show that news about the future path of policy can move markets even when the current target is unchanged. This distinction matters for corporate debt because the expected path of rates affects Treasury yields, the benchmark against which corporate bonds are priced.
+
+An announcement can also change investors’ expectations about growth and defaults. Jarociński and Karadi (2020) use the sign of the stock-market response to distinguish a policy tightening, which raises rates and lowers equities, from favorable information, which raises both. Bauer and Swanson (2023) show that the Fed and private forecasters responding to the same public information can produce a pattern that resembles a central-bank information effect. For corporate spreads, either interpretation leaves room for revised expected losses to affect bond prices around an announcement.
+
+Boehm and Kroner (2024, revised 2025) ask what remains after accounting for yield surprises. Conventional measures explain little of the extra volatility in equities and dollar exchange rates around announcements. They use the increase in common variation across these markets to estimate a factor orthogonal to the yield surprises in their model. Positive realizations raise equities, depreciate the dollar, and lower risk-related measures. This paper asks whether that factor also reaches the market pricing of investment-grade corporate debt.
+
+A small rate surprise can accompany a substantial change in the price of risky claims, so the non-yield factor can contain economic information even when the short-window policy and information measures explain little of its variation. Section 4 details the timing and identification assumptions behind the factor.
+
+\subsection{Corporate credit and the transmission of monetary news}
+
+Gertler and Karadi (2015) show that monetary policy can change private credit costs through financial premia. Evidence across ratings and maturities also suggests that borrowers need not respond uniformly. Cenesizoglu and Essid (2012) find that in recessions, surprises in the policy target can move the yield differential between lower- and higher-rated bonds. Javadi, Nejadmalayeri, and Krehbiel (2018) examine corporate spread responses to FOMC actions across ratings, maturities, and periods, including the financial crisis. These results motivate comparing the investment-grade response estimated here with high-yield debt over comparable periods.
+
+Firm-level studies clarify what a rating comparison could mean. Palazzo and Yamarthy (2022) find that surprise increases in rates raise both expected-loss compensation and credit risk premia in credit default swap spreads. Anderson and Cesa-Bianchi (2024) find larger responses to monetary tightening among more leveraged firms, with a substantial share arising beyond modeled expected default compensation. Smolyansky and Suarez (2021) find that riskier bonds can outperform following surprise tightening, illustrating how information in the announcement can change the sign of a credit response. This evidence motivates the controls in Appendix~\ref{sec:jk} and cautions against treating differential responses by rating as direct evidence of a single mechanism.
+
+Timing comparisons depend on which bond prices are observed. Kwan (1996) finds that lagged stock returns help predict changes in individual bond yields. Using intraday high-yield bond transactions, Hotchkiss and Ronen (2002) find that bonds and stocks incorporate firm-specific news at similar speeds. Here the outcome is a daily investment-grade index around common monetary news. These studies motivate allowing an ordinary equity lag and distinguishing an index observation from the time investors actually traded.
+
+\subsection{Risk compensation, intermediary capacity, and liquidity}
+
+Gilchrist and Zakrajšek (2012) decompose corporate spreads into a component related to expected default risk and a residual excess bond premium. They link increases in that premium to weaker economic activity and diminished risk-bearing capacity. He and Krishnamurthy (2013) provide a mechanism through which constrained intermediaries require greater compensation to hold risky assets. Bauer, Bernanke, and Milstein (2023) connect this mechanism to monetary policy by documenting movements in a broad risk-appetite measure after policy surprises.
+
+The equity evidence leaves a distinct empirical question for corporate bonds. Bondholders have limited upside, and credit pricing also depends on liquidity and the expected size and probability of losses. Collin-Dufresne, Goldstein, and Martin (2001) find that conventional default-risk determinants explain only part of observed spread changes, with a common component remaining. If positive non-yield shocks reduce the required compensation for risk broadly, corporate OAS should narrow. Favorable news about issuer fundamentals or changes in trading conditions could produce the same sign. The contribution here is to estimate the timing and size of the aggregate U.S. investment-grade OAS response to this particular factor.
+
+\section{Data and event timing}
+
+The Boehm--Kroner workbook gives 237 unique announcement dates from January 1996 through July 2025. Its readme identifies the series with Figure 6 of their paper and describes its units as standard deviations. I retain that normalization. The authors’ baseline shock uses a window from ten minutes before release to fourteen hours after it. The shock measure therefore includes market movements after the announcement-day corporate close.
+
+The outcome is the daily close of the ICE BofA U.S. Corporate Index OAS, series BAMLC0A0CM, reported in percent. It covers aggregate U.S. dollar investment-grade corporate debt. The historical CSV runs from December 31, 1996 to April 2, 2026. 
+
+I join the series on the announcement’s calendar date and take the nearest preceding and following nonmissing weekday observations. Weekend entries can reflect month-end accrual adjustments and are excluded. Seven 1996 events precede the first OAS observation. The remaining 230 have all three endpoints. Each adjacent observation is one calendar day away, but some may be holiday marks. For example, the file reports a value for June 19, 2025. The workbook contains dates without release times, and the OAS file does not specify its historical pricing cutoff. A fund prospectus documents 3 p.m. pricing for the standard ICE BofA US Corporate Index in 2018--21, a distinct 4 p.m. variant in use thereafter, and standard 4 p.m. pricing from December 1, 2023 (\href{https://www.sec.gov/Archives/edgar/data/1100663/000119312525143695/d938480d485bpos.htm}{iShares Trust filing}). The supplied CSV does not identify the variant or historical early-close exceptions. The windows therefore describe when compression appears in the reported daily series.
+
+Table~\ref{tab:flow} shows how coverage changes across comparisons. The shock file is the master list for the merge. Across the 237 source dates, 235 of 237 dates had usable Jarociński--Karadi decompositions. Applying the OAS coverage restriction gives 228 dates with both the outcome and valid comparison shocks. The two 2008 observations with missing comparison shocks contribute to the 230-event non-yield-only baseline. This keeps the available outcome sample intact and allows a second comparison that holds the sample fixed. The matched data also include statement and broader monetary-event surprises from the San Francisco Fed database described by Acosta et al. (2026). I use the broader monetary-event surprise as an additional control.
+
+\begin{table}[htbp]\centering
+\caption{Announcement samples and reasons for differences}\label{tab:flow}
+\begin{singlespace}\small
+\begin{tabular}{lr}\toprule
+Coverage or comparison & Events \\\midrule
+Released non-yield shocks & 237\\
+Three reported OAS closes (seven dates precede coverage) & 230\\
+Usable policy and information shocks & 228\\
+Complete prior, announcement and following VIX closes & 229\\
+Six horizons without an intervening announcement & 229\\
+Common Aaa and Baa yield endpoints & 226\\
+Excluding all 2008--09 announcements & 212\\
+Excluding three timing-sensitive dates & 227\\
+Recorded press-conference surprise & 85\\
+Common equity, VIX and OAS closes (long / recent) & 228 / 69\\
+Common public AAA and BBB OAS endpoints & 14\\\bottomrule
+\end{tabular}\\[3pt]
+\small Each comparison starts from the 230 matched dates. The rows overlap.
+\end{singlespace}\end{table}
+
+Table~\ref{tab:summary} describes the baseline sample. Prior-close OAS ranges from 56 to 651 basis points, with an interquartile range of approximately 100 to 167 basis points. The non-yield factor has a sample standard deviation of 0.985 in the authors’ units, and the median spread change is zero in each daily window. Spread changes are more dispersed in the next-close interval than on the announcement day. The OAS file records spreads to 0.01 percentage point, so observed single-event changes are in whole basis points. The fractional-basis-point slopes below summarize average differences across events.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics for matched announcements}
+\label{tab:summary}
+\begin{singlespace}
+\begin{tabular}{lrrrr}
+\toprule
+Variable & $N$ & Mean & SD & Median \\
+\midrule
+Prior-close OAS level (bp) & 230 & 149.6 & 85.5 & 130.5 \\
+Non-yield shock (authors’ SD units) & 230 & $-0.022$ & 0.985 & $-0.016$ \\
+Prior to announcement close (bp) & 230 & 0.117 & 2.176 & 0 \\
+Announcement to next close (bp) & 230 & $-0.048$ & 2.696 & 0 \\
+Prior through next close (bp) & 230 & 0.070 & 3.913 & 0 \\
+\bottomrule
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+\section{Methodology}
+
+\subsection{Identification of the non-yield factor}
+
+The empirical puzzle in Boehm and Kroner is that equities and currencies become more volatile around FOMC releases even after accounting for surprises across the yield curve. In a simplified version of their model, let $\mathbf{r}_i$ collect equity and currency price changes and let $\mathbf{y}_i$ collect observed yield surprises. On announcement windows,
+\begin{equation}
+\mathbf{r}_i=B\mathbf{y}_i+\boldsymbol{\gamma}\,\mathrm{NY}_i+\mathbf{u}_i.
+\label{eq:factor}
+\end{equation}
+The loadings $\boldsymbol{\gamma}$ describe how the assets move with the latent factor. If the covariance of background shocks is comparable across announcement and matched non-announcement windows, and a single common non-yield factor accounts for the excess covariance, then the difference in yield-adjusted covariance matrices identifies $\boldsymbol{\gamma}\boldsymbol{\gamma}^{\prime}$ under the unit-variance normalization. The authors recover event-level realizations using their latent-factor model and orient the sign so that positive realizations raise equities. I use their released estimates in Equation~\ref{eq:ols}.
+
+The factor is orthogonal to measured yield surprises by construction. Several structural disturbances could generate similar movements, including better growth prospects, lower uncertainty, stronger intermediary risk-bearing capacity, and increased investor demand for risky assets. Different disturbances could also have offsetting effects on yields while moving risky asset prices in the same direction.
+
+Boehm and Kroner choose a window from ten minutes before release to fourteen hours after it to allow for later Fed communication and gradual price adjustment while retaining enough excess FOMC-day volatility across assets to estimate the factor. They measure yield surprises over the same horizon, compare FOMC windows with comparable non-announcement windows, and end their candidate windows before the usual 8:30 a.m. U.S. data releases. Nearby horizons yield similar factors, whereas correlations with the baseline fall for windows shorter than two hours (Boehm and Kroner, Section 2 and Appendix C.3). The comparison absorbs ordinary background volatility to the extent that it is similar across announcement and comparison windows. Common news specific to an FOMC night can still enter the estimated shock and affect daily credit spreads.
+
+The roughly 30-minute Jarociński--Karadi window captures the immediate statement response. A rate increase accompanied by equity gains fits their favorable-information classification. Favorable growth news combined with more accommodative guidance could instead leave yields little changed while moving equities and currencies together. Later communication may affect the non-yield measure and fall outside these controls. The broader San Francisco Fed monetary-event measure includes the press conference where applicable. Conditioning on it tests sensitivity to measured rate surprises over a wider portion of the event. Unrelated overnight news remains a potential confound.
+
+\subsection{Credit-spread event study}
+
+For event $i$, let $S_{i,-1}$, $S_{i,0}$, and $S_{i,1}$ denote the prior, same-date, and following reported closes. I estimate
+\begin{equation}
+Y_{i,a,b}=\alpha_{a,b}+\beta_{a,b}\,\mathrm{NY}_{i}+\varepsilon_{i,a,b},
+\quad (a,b)\in\{(-1,0),(0,1),(-1,1)\}.
+\label{eq:ols}
+\end{equation}
+The dependent variable is either $100[\log(S_{i,b})-\log(S_{i,a})]$, in log points, or $100(S_{i,b}-S_{i,a})$, in basis points. Equation~\ref{eq:ols} includes an intercept. I use HC3 heteroskedasticity-robust standard errors and $t$ critical values with residual degrees of freedom. The reported intervals condition on the published factor. In a simple errors-in-variables model, independent additive measurement error would attenuate the slope toward zero. Estimation from equity and currency prices can produce correlated errors, for which the direction is ambiguous. The bootstrap exercises below take the published factor as given: they resample announcements or, for the equity benchmark in Section~\ref{sec:bench}, calendar months.
+
+The primary outcome is the cumulative log change from the prior close through the next reported close, $(a,b)=(-1,1)$. This window uses an endpoint beyond the overnight part of the shock window for a typical afternoon release. The announcement-day and following-close regressions show which part of the cumulative change carries the association. Because the regressions use the same events, the cumulative slope is the sum of the two component slopes. To compare the components directly, I regress their within-event difference on the non-yield shock. I report levels alongside logs so that the reader can distinguish changes in borrowing spreads from changes relative to the prevailing spread.
+
+Daily changes include time outside the shock-construction window. A causal interpretation requires other determinants of daily spread changes to be uncorrelated with the measured shock. This matters particularly when comparing the announcement-day response to a shock constructed using later market prices.
+
+\section{Results}
+
+The primary cumulative estimate is $-0.46$ log points (95\% CI $[-0.79,-0.14]$, $p=0.006$), approximately a 0.46\% decline relative to the starting spread. In basis points the cumulative estimate is $-0.73$ (95\% CI $[-1.49,0.02]$, $p=0.056$). Logs give less weight to a fixed basis-point change when the starting spread is high. The interval in levels includes both an economically relevant tightening and a value very close to zero.
+
+Table~\ref{tab:baseline} locates the movement. The following-close slope is $-0.87$ basis points ($p<0.001$), about one third of the event-window standard deviation. A direct regression of the within-event difference gives a slope 1.01 basis points more negative at the following close than on announcement day (95\% CI $[-1.46,-0.57]$). Figure~\ref{fig:response} displays both the magnitude and the uncertainty. Except where specified, intervals are pointwise. The cumulative log result is the primary test. Window splits, alternate units, interactions and subsamples are exploratory and should be read together.
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline spread response per one-standard-deviation shock}
+\label{tab:baseline}
+\begin{singlespace}
+\begin{tabular}{llrrrr}
+\toprule
+Outcome & Window & $N$ & Estimate & HC3 SE & 95\% CI \\
+\midrule
+Log points & Prior to announcement close & 230 & 0.056 & 0.089 & [$-0.119$, 0.231] \\
+ & Announcement to next close & 230 & $-0.520$ & 0.121 & [$-0.759$, $-0.281$] \\
+ & Prior through next close & 230 & $-0.464$ & 0.167 & [$-0.793$, $-0.135$] \\
+\addlinespace
+Basis points & Prior to announcement close & 230 & 0.140 & 0.174 & [$-0.203$, 0.483] \\
+ & Announcement to next close & 230 & $-0.875$ & 0.261 & [$-1.389$, $-0.360$] \\
+ & Prior through next close & 230 & $-0.735$ & 0.383 & [$-1.489$, 0.019] \\
+\bottomrule
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{spread_response.pdf}
+\caption{Estimated changes in corporate OAS by window. Bars show pointwise 95\% HC3 confidence intervals. All models use 230 announcements.}
+\label{fig:response}
+\end{figure}
+
+\subsection{Timing across markets and the ordinary equity--credit benchmark}
+\label{sec:bench}
+
+I match the prior, announcement and following closes of the S\&P 500 price index, VIX and corporate OAS on 228 of the 230 meetings. January 22, 2008 and June 18, 2025 each have a holiday at one equity endpoint. The long equity history uses unadjusted daily index closes from Yahoo Finance (GSPC). Across 2,178 closing dates shared with FRED, the correlation of consecutive matched log returns is 0.999995; the maximum absolute return discrepancy is 0.12 percentage points. The 69 meetings covered by the shorter FRED history provide a common-period check. Equity returns supply a benchmark for repricing defaultable claims. Dollar exchange rates help identify the published shock jointly with equities; a separate currency response would answer a different question.
+
+\paragraph{Does credit reprice later?} On the 228 common dates the announcement-day and following-close slopes are $+0.13$ and $-0.89$ bp for OAS, $+0.41$ and $+0.15$ log points for equities, and $-0.60$ and $-0.18$ index points for VIX. To compare timing directly, I orient equity gains, spread compression and VIX declines as positive. I divide each series by its ordinary daily standard deviation, pooling its two one-day intervals. For each meeting I take the following-day response less the announcement-day response, then compare that difference across markets in a regression on the shock. A positive contrast means more of the credit response appears late on this common volatility scale.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{paired_timing.pdf}
+\caption{Paired differences in timing across 228 announcements. Bars give pointwise 95\% calendar-month bootstrap intervals. The same draw is used for all markets and their ordinary volatility estimates.}\label{fig:cross}
+\end{figure}
+
+The credit timing contrast exceeds the equity contrast by 0.61 ordinary daily standard deviations (95\% interval $[0.36,0.90]$), and the VIX contrast by 0.65 ($[0.32,1.03]$). Figure~\ref{fig:cross} displays the differences themselves. The later recorded credit movement survives a direct cross-market test. Equity prices also enter the construction of the factor, so their response is partly built into this comparison.
+
+\paragraph{Ordinary equity comovement.} I fit a daily model on 3,504 ordinary windows over the long sample and 1,035 over the recent sample. Each window has three consecutive calendar-day closes, none on a recorded announcement. I regress a one-day OAS change on an intercept, the stock return over the same interval and the stock return over the preceding interval. I estimate separate models in basis points and log points. On announcement day the lagged return ends at the prior close; on the following day it ends at the announcement close. I apply the same ordinary coefficients to both days and regress observed and predicted changes on the shock. Their two daily slopes add to the respective cumulative slopes.
+
+\begin{table}[htbp]\centering\caption{Observed and equity-predicted OAS slopes by window}\label{tab:equitybench}
+\begin{singlespace}\small\begin{tabular}{llrrrr}\toprule
+Unit & Window & Observed & Predicted & Gap & 95\% interval for gap \\\midrule
+\multicolumn{6}{l}{1997--2025, 228 meetings}\\
+Basis points & Day & $0.13$ & $-0.29$ & $0.41$ & $[0.06,0.80]$\\
+Basis points & Following & $-0.89$ & $-0.32$ & $-0.56$ & $[-1.02,-0.17]$\\
+Basis points & Cumulative & $-0.76$ & $-0.61$ & $-0.15$ & $[-0.83,0.53]$\\
+Log points & Day & $0.05$ & $-0.15$ & $0.20$ & $[0.03,0.39]$\\
+Log points & Following & $-0.53$ & $-0.16$ & $-0.36$ & $[-0.56,-0.17]$\\
+Log points & Cumulative & $-0.48$ & $-0.31$ & $-0.16$ & $[-0.44,0.11]$\\
+\multicolumn{6}{l}{December 2016--July 2025, 69 meetings}\\
+Basis points & Day & $-0.19$ & $-0.78$ & $0.59$ & $[-0.02,1.15]$\\
+Basis points & Following & $-1.22$ & $-0.95$ & $-0.27$ & $[-1.07,0.37]$\\
+Basis points & Cumulative & $-1.41$ & $-1.73$ & $0.32$ & $[-0.97,1.40]$\\
+Log points & Day & $-0.12$ & $-0.45$ & $0.33$ & $[0.02,0.61]$\\
+Log points & Following & $-0.89$ & $-0.53$ & $-0.36$ & $[-0.79,0.00]$\\
+Log points & Cumulative & $-1.00$ & $-0.97$ & $-0.03$ & $[-0.67,0.50]$\\
+\bottomrule\end{tabular}\par\smallskip
+\begin{minipage}{.94\linewidth}Gap is observed minus predicted per shock standard deviation. In each of 3,999 draws I resample the same calendar months for ordinary and event windows, refit the daily model, and add the two event gaps before taking cumulative percentiles. Intervals are pointwise. Components may differ from totals through rounding.\end{minipage}
+\end{singlespace}\end{table}
+
+Table~\ref{tab:equitybench} shows offsetting daily gaps. In the long sample the announcement-day spread widens by 0.13 bp where the equity benchmark predicts 0.29 bp of tightening. At the following close it tightens by 0.89 bp against 0.32 predicted. The cumulative gap is $-0.15$ bp ($[-0.83,0.53]$). The log comparison gives the same timing pattern and an imprecise cumulative gap. On the 69 recent meetings the daily basis-point contrasts are less precise. The ordinary lag accounts for about seven tenths of the predicted following-close tightening in both periods. These results locate the discrepancy chiefly in when the index records tightening. The cumulative intervals still permit economically meaningful differences in total repricing.
+
+\paragraph{Does the ordinary lag shrink with later index pricing?} I repeat the ordinary regression before and after December 1, 2023 within the prospectus period beginning in August 2018. Both equity coefficients may change, and windows straddling the cutoff are excluded. The lag coefficient moves from $-1.05$ bp per equity log point (645 windows) to $-0.41$ bp (193 windows). The difference is $+0.64$ bp (95\% interval $[-0.04,1.39]$, resampling months within periods). The direction fits closer alignment with the equity close. Zero remains plausible, and market conditions changed over the same period. On 57 announcements in that period the change in the next-minus-day credit slope is also imprecise ($+0.60$ bp, $[-0.97,2.17]$).
+
+\paragraph{Sensitivity checks.} The following-close association remains negative after controlling for measured policy and information surprises and when any single meeting is removed. Appendix~\ref{app:checks} gives the controls, event exclusions, persistence estimates and exploratory comparisons by financial conditions and credit quality.
+
+\section{Discussion}
+
+\subsection{Implications for investors, issuers and monetary transmission}
+
+The credit evidence adds a price and a timing dimension to the equity finding. The premium on existing investment-grade debt narrows by less than one basis point on average at the following close. Across 228 matched dates, preceding equity gains predict some of the following-close tightening. Relative to the ordinary equity benchmark, the shock is associated with 0.56 bp of additional tightening at the following close, but with 0.41 bp less tightening than predicted on announcement day. The two gaps largely offset, and the cumulative difference of $-0.15$ bp is imprecise. A central bank tracking financial conditions could therefore see little in same-day Treasury yields and still observe a change in the price of private credit by the next close. The results support monitoring that benchmark alongside yields. They give little basis for treating it as an independent policy instrument.
+
+For an existing bondholder, tighter spreads imply a capital gain if the Treasury curve and expected cash flows are fixed. A new buyer receives less yield compensation at the higher price. An issuer with outstanding fixed-rate bonds continues to pay its contractual coupon. The financing consequence arises at issuance or refinancing: if the secondary spread improvement lasts until pricing and passes through one-for-one, a firm borrowing \$100 million would save about \$8,750 annually at an unchanged Treasury benchmark. Changes in Treasury yields or the new-issue concession can offset that modest amount. The event study measures a benchmark for financing terms. Actual interest expense and investment depend on transactions outside the data.
+
+\subsection{Economic mechanisms and limits of identification}
+
+Both lower expected losses and stronger investor demand for risky debt predict spread compression. A disproportionately large response for lower-grade bonds would fit the default-sensitivity prediction, although those bonds can also carry larger risk and liquidity premia. The paired rating result, which rests on only 14 meetings and is exploratory, points in that direction. The longer Moody's comparison, stress interactions and shock-sign comparison have wide intervals (Appendix~\ref{app:checks} and Table~\ref{tab:state}). For example, the scaled wide-minus-narrow spread contrast spans roughly plus or minus the entire estimated response in either state. Those intervals allow meaningful amplification. Neither the state tests nor the observed prices identify which investors changed their risk exposure.
+
+The paired tests locate a delay in reported credit prices relative to stock prices and implied volatility. The large ordinary lag means this pattern also arises outside FOMC windows. An earlier pricing snapshot can shift part of an equity trading day's movement into tomorrow's credit mark. Infrequent bond trades, gradual price discovery and delayed incorporation of quotes into evaluated prices can produce the same pattern. The smaller lag after the pricing change is consistent with clock alignment, although its interval also includes no change.
+
+The 14-hour factor straddles the daily index mark for a typical afternoon announcement. The subsequent close can also include morning releases outside the factor window. The calendar and conference tests (Appendix~\ref{app:checks}) narrow the possibilities without observing any of those three times directly.
+
+\subsection{Further research}
+
+The most informative timing test would pair event-level shorter-window factors with timestamped credit quotes or trades, holding meetings fixed and distinguishing the statement, conference and overnight interval. Quotes on a credit ETF or CDX could supply a liquid comparison, with differences in holdings, trading hours and basis accounted for. The released workbook used here supplies the baseline factor. Re-estimating the heteroskedasticity model with credit as an additional asset would require matched intraday credit, equity, currency and yield observations on both announcement and comparison windows.
+
+For the financing question, a direct next step is to match new issues to secondary bonds of similar maturity and credit quality, then compare issue spreads and concessions around announcements. A longer licensed history of rating-specific OAS and bond-level measures of leverage, expected losses and trading costs could distinguish differences across borrowers from changes in grade composition.
+
+\section{Conclusion}
+
+A positive Fed non-yield shock is associated with a 0.46\% cumulative decline in investment-grade corporate spreads across 230 FOMC announcements. Most tightening appears at the following close. Relative to ordinary equity comovement, the reported index tightens less on the announcement date and more on the following date. The cumulative difference is imprecise. This evidence shows how announcement news registers in a benchmark for private borrowing costs; tracing it to actual issuance terms requires new-issue data.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\section*{References}
+\noindent Acosta, Miguel, Andrea Ajello, Michael D. Bauer, Francesca Loria, and Silvia Miranda-Agrippino. 2026. “Financial Market Effects of FOMC Communication: Evidence from a New Event-Study Database.” Federal Reserve Bank of San Francisco Working Paper 2025-30. \href{https://doi.org/10.24148/wp2025-30}{Working paper}.
+
+\noindent Anderson, Gareth, and Ambrogio Cesa-Bianchi. 2024. “Crossing the Credit Channel: Credit Spreads and Firm Heterogeneity.” \textit{American Economic Journal: Macroeconomics} 16 (3): 417--446.
+
+\noindent Bauer, Michael D., Ben S. Bernanke, and Eric Milstein. 2023. “Risk Appetite and the Risk-Taking Channel of Monetary Policy.” \textit{Journal of Economic Perspectives} 37 (1): 77--100.
+
+\noindent Bauer, Michael D., and Eric T. Swanson. 2023. “An Alternative Explanation for the ‘Fed Information Effect’.” \textit{American Economic Review} 113 (3): 664--700.
+
+\noindent Boehm, Christoph E., and T. Niklas Kroner. 2024. “Monetary Policy without Moving Interest Rates: The Fed Non-Yield Shock.” NBER Working Paper 32636. Revised September 2025. \href{https://doi.org/10.3386/w32636}{doi:10.3386/w32636}.
+
+\noindent Cboe Exchange, Inc. n.d. “CBOE Volatility Index: VIX [VIXCLS].” FRED, Federal Reserve Bank of St. Louis. \href{https://fred.stlouisfed.org/series/VIXCLS}{Series documentation}.
+
+\noindent Cenesizoglu, Tolga, and Badye Essid. 2012. “The Effect of Monetary Policy on Credit Spreads.” \textit{Journal of Financial Research} 35 (4): 581--613.
+
+\noindent Collin-Dufresne, Pierre, Robert S. Goldstein, and J. Spencer Martin. 2001. “The Determinants of Credit Spread Changes.” \textit{Journal of Finance} 56 (6): 2177--2207.
+
+\noindent Federal Reserve Bank of St. Louis. FRED daily series SP500 (S\&P Dow Jones Indices), DGS2 and DGS10 (Federal Reserve Board), BAMLC0A1CAAA and BAMLC0A4CBBB (ICE Data Indices). \href{https://fred.stlouisfed.org/series/SP500}{Equity index documentation}. ALFRED historical release-date lists for releases 10, 46, 50 and 53. \href{https://alfred.stlouisfed.org/release/downloaddates?rid=10}{Calendar documentation}. Retrieved December 1, 2026.
+
+\noindent Gertler, Mark, and Peter Karadi. 2015. “Monetary Policy Surprises, Credit Costs, and Economic Activity.” \textit{American Economic Journal: Macroeconomics} 7 (1): 44--76.
+
+\noindent Gilchrist, Simon, and Egon Zakrajšek. 2012. “Credit Spreads and Business Cycle Fluctuations.” \textit{American Economic Review} 102 (4): 1692--1720. \href{https://doi.org/10.1257/aer.102.4.1692}{doi:10.1257/aer.102.4.1692}.
+
+\noindent Gürkaynak, Refet S., Brian Sack, and Eric Swanson. 2005. “Do Actions Speak Louder than Words? The Response of Asset Prices to Monetary Policy Actions and Statements.” \textit{International Journal of Central Banking} 1 (1): 55--93.
+
+\noindent He, Zhiguo, and Arvind Krishnamurthy. 2013. “Intermediary Asset Pricing.” \textit{American Economic Review} 103 (2): 732--770.
+
+\noindent Hotchkiss, Edith S., and Tavy Ronen. 2002. “The Informational Efficiency of the Corporate Bond Market: An Intraday Analysis.” \textit{Review of Financial Studies} 15 (5), 1325--1354. \href{https://academic.oup.com/rfs/article-abstract/15/5/1325/1602049}{Article}.
+
+\noindent ICE Data Indices, LLC. n.d. “ICE BofA US Corporate Index Option-Adjusted Spread [BAMLC0A0CM].” FRED, Federal Reserve Bank of St. Louis. \href{https://fred.stlouisfed.org/series/BAMLC0A0CM}{Series documentation}. Historical observations from the supplied CSV.
+
+\noindent Jarociński, Marek, and Peter Karadi. 2020. “Deconstructing Monetary Policy Surprises---The Role of Information Shocks.” \textit{American Economic Journal: Macroeconomics} 12 (2): 1--43. \href{https://doi.org/10.1257/mac.20180090}{doi:10.1257/mac.20180090}.
+
+\noindent Javadi, Siamak, Ali Nejadmalayeri, and Timothy L. Krehbiel. 2018. “Do FOMC Actions Speak Loudly? Evidence from Corporate Bond Credit Spreads.” \textit{Review of Finance} 22 (5): 1877--1909.
+
+\noindent Kuttner, Kenneth N. 2001. “Monetary Policy Surprises and Interest Rates: Evidence from the Fed Funds Futures Market.” \textit{Journal of Monetary Economics} 47 (3): 523--544.
+
+\noindent Kwan, Simon H. 1996. “Firm-specific information and the correlation between individual stocks and bonds.” \textit{Journal of Financial Economics} 40 (1), 63--80. \href{https://www.sciencedirect.com/science/article/pii/0304405X95008364}{Article}.
+
+\noindent Merton, Robert C. 1974. “On the Pricing of Corporate Debt: The Risk Structure of Interest Rates.” \textit{Journal of Finance} 29 (2): 449--470.
+
+\noindent Moody’s. n.d. “Moody’s Seasoned Aaa Corporate Bond Yield [DAAA]” and “Moody’s Seasoned Baa Corporate Bond Yield [DBAA].” FRED, Federal Reserve Bank of St. Louis. \href{https://fred.stlouisfed.org/series/DAAA}{Aaa series documentation}. \href{https://fred.stlouisfed.org/series/DBAA}{Baa series documentation}.
+
+\noindent National Bureau of Economic Research. n.d. “US Business Cycle Expansions and Contractions.” \href{https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions}{Business cycle dates}.
+
+\noindent Palazzo, Berardino, and Ram Yamarthy. 2022. “Credit Risk and the Transmission of Interest Rate Shocks.” \textit{Journal of Monetary Economics} 130: 120--136.
+
+\noindent Smolyansky, Michael, and Gustavo A. Suarez. 2021. “Monetary Policy and the Corporate Bond Market: How Important Is the Fed Information Effect?” FEDS 2021-010, Federal Reserve Board. \href{https://doi.org/10.17016/FEDS.2021.010}{Working paper}.
+
+\noindent Yahoo Finance. S\&P 500 (GSPC), daily unadjusted index closes. \href{https://finance.yahoo.com/quote/\%5EGSPC/history/}{Historical data}. Retrieved December 1, 2026.
+
+\clearpage
+\appendix
+\section{Sensitivity and exploratory comparisons}\label{app:checks}
+
+\subsection{Event exclusions}
+
+Table~\ref{tab:sensitivity} checks whether unusual events drive the basis-point results. The two unscheduled 2008 events with missing Jarociński--Karadi decompositions remain in the baseline because their non-yield shocks are observed. The following-close coefficient remains negative when excluding those dates or all events in 2008--2009. It also stays negative when omitting three cases with timing complications. The event timestamp is 3:15 p.m. on October 15, 1998, potentially later than a 3 p.m. pricing snapshot. January 22, 2008 and June 18, 2025 have adjacent reported closes on U.S. holidays.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of the basis-point estimates to event exclusions}
+\label{tab:sensitivity}
+\begin{singlespace}
+\begin{tabular}{lrrr}
+\toprule
+Sample & $N$ & Announcement to next & Prior through next \\
+\midrule
+Full sample & 230 & $-0.875$ (0.261) & $-0.735$ (0.383) \\
+Omit two flagged 2008 events & 228 & $-0.915$ (0.259) & $-0.831$ (0.374) \\
+Omit 2008--2009 & 212 & $-0.962$ (0.262) & $-0.973$ (0.334) \\
+Omit three timing cases & 227 & $-0.896$ (0.264) & $-0.760$ (0.387) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\small HC3 standard errors in parentheses. The two flagged events occurred on January 22 and October 8, 2008. The timing cases are October 15, 1998, January 22, 2008, and June 18, 2025.
+\end{singlespace}
+\end{table}
+
+\subsection{Discreteness, influential dates and stability across regimes}
+
+Seventy-nine of 230 following-close observations are unchanged. The sample excess kurtosis of the basis-point change is 9.96 (a normal distribution has zero). Figure~\ref{fig:diag} shows the mass at zero and the observations behind the fitted mean. The fitted median-regression slope is zero for both the following-close level change and the primary cumulative log outcome. At the 25th and 75th conditional percentiles, following-close slopes are $-0.47$ and $-0.62$ bp (event-pairs bootstrap 95\% intervals $[-0.93,0.00]$ and $[-0.73,0.00]$, 1,999 draws). The corresponding cumulative log slopes are $-0.28$ and $-0.40$ ($[-0.59,0.01]$ and $[-0.80,-0.07]$). Ties can put mass at zero in both fitted slopes and bootstrap endpoints, so tail comparisons are descriptive. The difference in estimands matters: the average association can be material even when a typical reported change is zero at the index's precision.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{spread_diagnostics.pdf}
+\caption{Individual announcement windows and the distribution of the following-close OAS change. The line is the OLS fit. The labeled observation has the largest Cook's distance. Coincident observations can overlap.}\label{fig:diag}
+\end{figure}
+
+Capping each outcome at its 1st and 99th sample percentiles gives a following-close mean slope of $-0.74$ bp (95\% CI $[-1.13,-0.34]$) and a cumulative log slope of $-0.40$ ($[-0.70,-0.11]$). Removing one announcement at a time gives ranges of $[-0.92,-0.71]$ bp and $[-0.50,-0.39]$ log points, respectively. September 21, 2011 has the largest Cook's distance in both models. A two-sided, null-imposed, HC3-studentized wild bootstrap with 9,999 sign draws gives $p=0.007$ for cumulative logs, $p<0.001$ for following-close levels and $p=0.064$ for cumulative levels.
+
+The following-close slope is $-0.26$ bp before 2008 (87 dates) and $-1.07$ bp thereafter (143). The directly estimated difference is $-0.81$ bp, with a pointwise interval of $[-1.60,-0.03]$. Splitting at January 2011 gives $-0.28$ and $-1.35$ bp (113 and 117 dates), a difference of $-1.07$ bp $[-2.00,-0.14]$. The primary cumulative log difference is imprecise at the 2008 split and $-0.84$ log points $[-1.43,-0.25]$ at the 2011 split. The overlapping splits suggest a stronger association later in the sample. Monetary regimes, communication practices and credit market conditions changed together.
+
+\subsection{Controls for monetary policy and central-bank information}
+\label{sec:jk}
+
+FOMC announcements can convey several kinds of news at once. To assess whether the estimated spread response is sensitive to this overlap, I use the median Jarociński--Karadi decomposition of the rate surprise into a monetary policy component and a central-bank information component. I add the components separately and jointly. I reestimate the model with the non-yield shock alone on the same 228 announcements, so differences across specifications reflect conditioning on the controls. The two excluded 2008 dates have missing stock surprises and zero placeholders for the decomposition. I match on the announcement date and use the first release when the file lists both a release and a later correction.
+
+\begin{table}[htbp]
+\centering
+\caption{Next-close response with monetary policy and information controls}
+\label{tab:jk}
+\begin{singlespace}
+\begin{tabular}{lrrrr}
+\toprule
+Controls & $N$ & Estimate (bp) & HC3 SE & 95\% CI \\
+\midrule
+None & 228 & $-0.915$ & 0.259 & [$-1.425$, $-0.405$] \\
+Monetary policy & 228 & $-0.888$ & 0.255 & [$-1.390$, $-0.386$] \\
+Central-bank information & 228 & $-0.936$ & 0.260 & [$-1.447$, $-0.424$] \\
+Both & 228 & $-0.922$ & 0.256 & [$-1.426$, $-0.418$] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\small Estimates are coefficients on the non-yield shock. The outcome is the basis-point change in OAS from the announcement close to the next reported close.
+\end{singlespace}
+\end{table}
+
+In the 228-event common sample, the non-yield shock has correlations of $-0.057$ with the policy shock and $+0.112$ with the information shock. Among spread changes left unexplained by the two short-window controls, adding the factor reduces the sum of squared residuals by 12.3\% for following-close basis points and 5.9\% for cumulative logs (partial $R^2$). The small correlations help explain why adding these controls moves the slope so little. The comparison has limited ability to distinguish competing economic channels.
+
+Adding following-close changes in two- and ten-year Treasury yields moves the next-close slope from $-0.88$ to $-0.86$ bp on 228 dates. These yields span the credit outcome interval and differ from intraday yield surprises over the factor window. On the recent 69 equity dates, adding following-close equity and VIX changes moves the slope from $-1.22$ to $-1.02$ bp. Including both announcement-day and following-close equity and VIX changes brings it to $-0.12$ bp (95\% CI $[-0.83,0.59]$). On all 228 matched market dates, the two-interval conditional estimate is $-0.48$ bp (HC3 SE 0.19). This specification conditions on market outcomes that may carry the shock itself. It measures residual association after broad market repricing.
+
+\subsection{Economic magnitude, additional controls, and persistence}
+
+A 0.875 basis-point reduction is roughly 0.7\% of the sample median initial spread of 130.5 basis points. It is modest relative to the level and about one third of the standard deviation of next-close moves on announcement dates.
+
+For another benchmark, I standardize the Jarociński--Karadi components on the 228-event common sample. In the joint regression, a one-standard-deviation increase in the policy tightening measure is associated with $+0.563$ basis points (95\% CI $[0.176,0.950]$) at the next close. The information measure is associated with $+0.351$ basis points (95\% CI $[-0.031,0.733]$). The non-yield estimate is $-0.922$ basis points. These comparisons put the coefficients on a similar scale, with the different timing and economic content of the shock measures still relevant.
+
+The San Francisco Fed monetary-event control moves the next-close estimate from $-0.875$ to $-0.822$ basis points (95\% CI $[-1.326,-0.319]$, $N=230$). The cumulative log estimate is $-0.440$ (95\% CI $[-0.767,-0.113]$). Among the 85 events with a recorded press-conference surprise, the controlled next-close estimate is $-1.321$ basis points (95\% CI $[-2.002,-0.640]$). On the other 145 dates the corresponding slope is $-0.57$ bp. A pooled regression allowing both the shock and the rate-control slopes to differ gives a conference contrast of $-0.75$ bp (95\% CI $[-1.79,0.29]$). For cumulative log OAS the contrast is $-0.82$ $[-1.58,-0.07]$. Restricting the next-close comparison to the selective-conference era, April 2011 through 2018 (32 recorded versus 30 other dates), gives $-0.47$ bp $[-2.76,1.83]$. These comparisons provide little precision on the contribution of the conference itself.
+
+Some morning releases fall after the typical shock endpoint but before the next OAS mark. Excluding 51 events whose next date is listed by ALFRED for CPI, PPI, the Employment Situation or GDP yields $-0.89$ bp ($N=179$, 95\% CI $[-1.54,-0.25]$). Excluding CPI dates alone yields $-0.90$ bp on 218 dates. Calendar exclusions address coincidence with selected releases. They do not measure the surprise or cover other news such as weekly jobless claims. For a placebo, I regress the change from two reported closes before the announcement to the prior close on the shock. The estimate is $+0.092$ basis points (95\% CI $[-0.158,0.342]$).
+
+To assess persistence, I keep a common sample of 229 events after omitting windows that overlap another recorded announcement through the fifth following close. The cumulative log slope is $-0.478$ at the first following close (95\% CI $[-0.808,-0.149]$) and $-0.755$ at the fifth (95\% CI $[-1.431,-0.079]$). The fifth-close basis-point interval includes zero. Figure~\ref{fig:persistence} shows the cumulative log estimates across horizons. Across the six horizon-specific cumulative regressions from zero to five, Bonferroni 95\% simultaneous intervals exclude zero at following closes one through three. At close five the adjusted interval is $[-1.67,0.16]$ log points. Persistence through a full week is therefore less certain than the pointwise figure suggests.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{horizon_response.pdf}
+\caption{Cumulative response through successive reported closes}
+\label{fig:persistence}
+\par\smallskip
+\begin{minipage}{0.94\linewidth}\small The outcome is the log change from the prior close, multiplied by 100. The sample contains 229 common events. Dots show the response per one-standard-deviation positive shock. Thick bars show pointwise 95\% HC3 intervals. Thin bars show 95\% Bonferroni intervals for the six horizons.\end{minipage}
+\end{figure}
+
+\subsection{Financial conditions and shock asymmetry}
+
+The following-close response is larger when initial spreads are wide ($-1.15$ versus $-0.45$ bp). Ordinary daily moves are also larger in that state (3.38 versus 1.32 bp standard deviations). Dividing the two slopes by their respective ordinary volatilities gives about $-0.34$ in each group, but the difference has a 95\% interval of $[-0.34,0.35]$. Substantial amplification is compatible with the data. Appendix Table~\ref{tab:state} reports the spread-state, recession, VIX and shock-sign contrasts.
+
+\subsection{Credit quality within investment grade}
+
+I compare Moody's daily seasoned Aaa and Baa yields on 226 events with both series observed at the same three endpoints as the OAS windows. Both yield series cover long-maturity bonds. I estimate the slope of the Baa-minus-Aaa yield change directly so that inference accounts for their comovement at the event level. Figure~\ref{fig:moodys} shows the estimated difference for the two windows. The next-close slope of the gap is $-0.142$ basis points (95\% CI $[-0.584,0.300]$). Over the cumulative window the slope is $-0.070$ basis points (95\% CI $[-0.493,0.354]$). The point estimates suggest slightly more favorable repricing for Baa than Aaa debt, with substantial uncertainty. This is a comparison within investment grade using yields. The difference also reflects the maturity and composition of the two indexes and does not provide a rating-specific option-adjusted spread.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(440,109)
+\put(298.62,39){\color{black!40}\rule{0.5pt}{56pt}}
+\put(120,38){\rule{295pt}{0.5pt}}
+\put(136.24,34){\rule{0.5pt}{4pt}}
+\put(136.24,23){\makebox(0,0){\small \(-0.6\)}}
+\put(190.37,34){\rule{0.5pt}{4pt}}
+\put(190.37,23){\makebox(0,0){\small \(-0.4\)}}
+\put(244.5,34){\rule{0.5pt}{4pt}}
+\put(244.5,23){\makebox(0,0){\small \(-0.2\)}}
+\put(298.62,34){\rule{0.5pt}{4pt}}
+\put(298.62,23){\makebox(0,0){\small \(0\)}}
+\put(352.75,34){\rule{0.5pt}{4pt}}
+\put(352.75,23){\makebox(0,0){\small \(0.2\)}}
+\put(406.88,34){\rule{0.5pt}{4pt}}
+\put(406.88,23){\makebox(0,0){\small \(0.4\)}}
+\put(108,86){\makebox(0,0)[r]{\small Following-close change}}
+\put(140.56,86){\color{teal!75!black}\rule{239.13pt}{0.9pt}}
+\put(140.56,83){\color{teal!75!black}\rule{0.8pt}{7pt}}
+\put(379.69,83){\color{teal!75!black}\rule{0.8pt}{7pt}}
+\put(260.13,86){\color{teal!75!black}\circle*{5}}
+\put(108,64){\makebox(0,0)[r]{\small Cumulative change}}
+\put(165.07,64){\color{teal!75!black}\rule{229.39pt}{0.9pt}}
+\put(165.07,61){\color{teal!75!black}\rule{0.8pt}{7pt}}
+\put(394.46,61){\color{teal!75!black}\rule{0.8pt}{7pt}}
+\put(279.76,64){\color{teal!75!black}\circle*{5}}
+\put(267,7){\makebox(0,0){\small Change in Baa minus Aaa yield (basis points)}}
+\end{picture}
+\caption{Response of the Moody’s Baa-minus-Aaa yield gap}
+\label{fig:moodys}
+\par\smallskip
+\begin{minipage}{0.94\linewidth}\small Both grades use the same 226 announcements and endpoint dates. Dots show the change in the yield gap per one-standard-deviation positive shock. Bars are 95\% HC3 confidence intervals.\end{minipage}
+\end{figure}
+
+As a direct rating check, I match public ICE AAA and BBB corporate OAS observations on all three endpoints. The overlap with the shock series covers just 14 meetings from December 2023 through July 2025. Following-close slopes are $-0.62$ bp for AAA and $-1.76$ bp for BBB. The paired BBB-minus-AAA slope is $-1.14$ bp (95\% HC3 interval $[-2.06,-0.22]$). Across leave-one-meeting-out fits the gap ranges from $-1.38$ to $-0.94$ bp. The cumulative gap is less precise at $-0.69$ bp $[-1.82,0.45]$. The recent daily contrast has the sign predicted by greater default sensitivity for lower-rated borrowers. Fourteen meetings, exploratory testing and index composition limit generalization to the full period. The longer Moody's comparison uses a different yield measure.
+
+\clearpage
+\section{Financial conditions and shock sign}
+\begin{table}[htbp]\centering
+\caption{Exploratory heterogeneity in the following-close response}\label{tab:state}
+\begin{singlespace}\small
+\begin{tabular}{lrrr}\toprule
+Contrast & Events & Estimate & 95\% HC3 CI \\\midrule
+Wide minus narrow initial OAS (bp) & 115 / 115 & $-0.69$ & $[-1.55,0.16]$\\
+Same contrast in ordinary SD units & 115 / 115 & $0.003$ & $[-0.344,0.351]$\\
+Recession minus expansion (bp) & 20 / 210 & $0.05$ & $[-2.30,2.39]$\\
+Shock $\times$ standardized prior log VIX (bp) & 229 & $-0.20$ & $[-0.81,0.40]$\\
+Negative-side minus positive-side slope (bp) & 230 & $-0.37$ & $[-2.28,1.54]$\\\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{.94\linewidth}Each row is a direct difference or interaction per shock unit. The spread split uses the median prior-close OAS of 130.5 bp. Ordinary SDs use consecutive non-announcement windows and are treated as fixed in the scaled contrast. Recession status uses the prior close and NBER dates; excluding the 2007--09 recession leaves six recession meetings. The sign regression fits two slopes joined at zero, with a one-unit negative shock predicting widening of 1.05 bp and a positive shock predicting tightening of 0.68 bp.\end{minipage}
+\end{singlespace}\end{table}
+\end{document}

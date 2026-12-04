@@ -1,0 +1,174 @@
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   56.0   100.2   130.5   149.6   167.0   651.0 
+[1] 85.50267
+  high  next_bp   cum_bp  cum_log
+1    0 1.318326 1.895896 1.865038
+2    1 3.377158 5.856828 2.247667
+
+   0    1 
+1904 1822 
+
+  0   1 
+115 115 
+[1] "next_bp"
+           n       beta        se         lo         hi
+ny       230 -0.8181911 0.2036993 -1.2195838 -0.4167983
+ny:state 230 -0.1575149 0.3423562 -0.8321333  0.5171035
+   state   n       beta        se         lo       hi normalized
+ny     0 115 -0.4518335 0.1724747 -0.7935371 -0.11013 -0.3427328
+   state   n      beta        se        lo         hi normalized
+ny     1 115 -1.145764 0.3994812 -1.937209 -0.3543198 -0.3392687
+          n       beta        se        lo        hi
+ny:high 230 -0.6939307 0.4351239 -1.551349 0.1634879
+          n         beta        se         lo         hi
+ny      230 -0.342732790 0.1308286 -0.6005327 -0.0849329
+ny:high 230  0.003464067 0.1763759 -0.3440875  0.3510156
+[1] "cum_bp"
+           n        beta        se        lo         hi
+ny       230 -0.74774528 0.2786101 -1.296751 -0.1987395
+ny:state 230  0.02029395 0.5874863 -1.137357  1.1779452
+   state   n       beta        se         lo         hi normalized
+ny     0 115 -0.4160537 0.2215988 -0.8550809 0.02297348 -0.2194497
+   state   n       beta        se        lo        hi normalized
+ny     1 115 -0.9282801 0.6091559 -2.135128 0.2785676 -0.1584954
+          n       beta        se        lo        hi
+ny:high 230 -0.5122263 0.6482106 -1.789536 0.7650831
+          n        beta        se         lo         hi
+ny      230 -0.21944968 0.1168834 -0.4497704 0.01087102
+ny:high 230  0.06095431 0.1564588 -0.2473503 0.36925897
+[1] "cum_log"
+           n        beta        se         lo         hi
+ny       230 -0.47874691 0.1629399 -0.7998226 -0.1576712
+ny:state 230  0.03305568 0.1577420 -0.2777775  0.3438888
+   state   n       beta        se         lo         hi normalized
+ny     0 115 -0.3686339 0.1987445 -0.7623826 0.02511473 -0.1976549
+   state   n       beta        se        lo          hi normalized
+ny     1 115 -0.5216987 0.2448671 -1.006825 -0.03657282 -0.2321068
+          n       beta        se         lo        hi
+ny:high 230 -0.1530648 0.3153716 -0.7745098 0.4683801
+          n        beta        se         lo         hi
+ny      230 -0.19765489 0.1065632 -0.4076394 0.01232966
+ny:high 230 -0.03445193 0.1523951 -0.3347489 0.26584502
+    h unit   n       beta         se         lo        hi
+ny  0   bp 229 0.12036787 0.17428751 -0.2230604 0.4637961
+ny1 0  log 229 0.04877961 0.08910121 -0.1267916 0.2243508
+    h unit   n       beta        se         lo          hi
+ny  1   bp 229 -0.7705365 0.3828922 -1.5250140 -0.01605909
+ny1 1  log 229 -0.4781550 0.1672270 -0.8076708 -0.14863922
+    h unit   n       beta        se         lo         hi
+ny  2   bp 229 -0.9135742 0.5332972 -1.9644201  0.1372717
+ny1 2  log 229 -0.5791564 0.2043237 -0.9817701 -0.1765428
+    h unit   n       beta        se        lo          hi
+ny  3   bp 229 -1.0680982 0.5927071 -2.236009  0.09981302
+ny1 3  log 229 -0.6847508 0.2516233 -1.180567 -0.18893475
+    h unit   n       beta        se        lo          hi
+ny  5   bp 229 -1.4410817 0.7433264 -2.905784  0.02362023
+ny1 5  log 229 -0.7552035 0.3430050 -1.431084 -0.07932260
+    outcome   n       beta        se         lo         hi
+ny  next_bp 228 -0.9219518 0.2555719 -1.4255846 -0.4183190
+mp  next_bp 228  0.5630093 0.1962838  0.1762103  0.9498083
+cbi next_bp 228  0.3508513 0.1939371 -0.0313232  0.7330258
+    outcome   n       beta        se          lo         hi
+ny  cum_log 228 -0.4968571 0.1714843 -0.83478598 -0.1589282
+mp  cum_log 228  0.2944824 0.1442657  0.01019089  0.5787739
+cbi cum_log 228  0.2247255 0.1527053 -0.07619735  0.5256483
+
+Business-cycle checks
+
+Omit 2007–09 recession: FALSE 
+
+  0   1 
+210  20 
+
+next_bp non-FOMC SDs
+[1] 1.732155 6.725592
+   recession   n       beta        se        lo         hi scaled_beta
+ny         0 210 -0.8851993 0.2566185 -1.391106 -0.3792927  -0.5110393
+   recession  n      beta       se        lo     hi scaled_beta
+ny         1 20 -0.838323 1.162786 -3.281246 1.6046  -0.1246467
+         n       beta       se        lo       hi
+ny:rec 230 0.04687637 1.190766 -2.299548 2.393301
+         n      beta        se         lo        hi
+ny:rec 230 0.3863926 0.2276824 -0.0622592 0.8350444
+
+cum_log non-FOMC SDs
+[1] 1.852328 3.658453
+   recession   n       beta        se         lo         hi scaled_beta
+ny         0 210 -0.5538583 0.1740078 -0.8969033 -0.2108133  -0.2990067
+   recession  n      beta        se         lo       hi scaled_beta
+ny         1 20 0.1101227 0.4480775 -0.8312532 1.051498  0.03010088
+         n     beta        se         lo       hi
+ny:rec 230 0.663981 0.4806788 -0.2832044 1.611166
+         n      beta        se         lo        hi
+ny:rec 230 0.3291075 0.1543549 0.02494875 0.6332663
+
+Omit 2007–09 recession: TRUE 
+
+  0   1 
+210   6 
+
+next_bp non-FOMC SDs
+[1] 1.732155 8.315874
+   recession   n       beta        se        lo         hi scaled_beta
+ny         0 210 -0.8851993 0.2566185 -1.391106 -0.3792927  -0.5110393
+   recession n      beta       se        lo       hi scaled_beta
+ny         1 6 -5.931643 4.997065 -19.80572 7.942433  -0.7132916
+         n      beta       se        lo       hi
+ny:rec 216 -5.046444 5.003649 -14.90972 4.816835
+         n       beta     se        lo       hi
+ny:rec 216 -0.2022523 0.6189 -1.422239 1.017734
+
+cum_log non-FOMC SDs
+[1] 1.852328 5.237755
+   recession   n       beta        se         lo         hi scaled_beta
+ny         0 210 -0.5538583 0.1740078 -0.8969033 -0.2108133  -0.2990067
+   recession n      beta      se        lo       hi scaled_beta
+ny         1 6 -2.897701 2.40578 -9.577217 3.781816  -0.5532334
+         n      beta       se        lo       hi
+ny:rec 216 -2.343843 2.412065 -7.098546 2.410861
+         n       beta        se        lo        hi
+ny:rec 216 -0.2542268 0.4688232 -1.178379 0.6699254
+
+Shock sign asymmetry (continuous at zero)
+next_bp 
+              n       beta        se        lo        hi
+ny          230 -0.6782748 0.4798098 -1.623725 0.2671758
+ny_negative 230 -0.3733038 0.9684692 -2.281643 1.5350353
+              n      beta        se        lo        hi
+ny_negative 230 -1.051579 0.6120367 -2.257578 0.1544211
+cum_log 
+              n       beta        se         lo        hi
+ny          230 -0.2299611 0.3268547 -0.8740183 0.4140960
+ny_negative 230 -0.4455510 0.5628785 -1.5546859 0.6635838
+              n       beta        se        lo          hi
+ny_negative 230 -0.6755122 0.3284279 -1.322669 -0.02835491
+
+Prior-close log VIX interaction
+next_bp 
+             n       beta        se         lo         hi
+ny         229 -0.8310472 0.2245192 -1.2734765 -0.3886179
+ny:vix_std 229 -0.2045401 0.3048581 -0.8052824  0.3962021
+cum_log 
+             n        beta        se         lo         hi
+ny         229 -0.45220774 0.1565465 -0.7606925 -0.1437229
+ny:vix_std 229 -0.06003626 0.1660508 -0.3872499  0.2671774
+
+Moody's AAA / BAA yields and BAA minus AAA yield spread (bp)
+aaa_next 
+     n      beta        se        lo       hi
+ny 226 0.2101807 0.5743304 -0.921601 1.341962
+baa_next 
+     n       beta        se         lo        hi
+ny 226 0.06794042 0.4603774 -0.8392844 0.9751652
+gap_next 
+     n       beta        se         lo        hi
+ny 226 -0.1422403 0.2241841 -0.5840198 0.2995393
+aaa_cum 
+     n       beta        se        lo     hi
+ny 226 0.06158452 0.7634765 -1.442931 1.5661
+baa_cum 
+     n        beta        se        lo       hi
+ny 226 -0.00810971 0.7533821 -1.492733 1.476513
+gap_cum 
+     n        beta        se         lo       hi
+ny 226 -0.06969423 0.2150517 -0.4934775 0.354089
