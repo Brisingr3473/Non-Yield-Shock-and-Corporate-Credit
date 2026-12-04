@@ -28,9 +28,3 @@ Other diagnostics and inference appear in the named logs. Graph layouts,
 bootstrap draws, and Stata's quantile interpolation can differ from R.
 The supplement covers the statistical analyses and main Stata graphs. It
 does not mirror every R output file, historical audit display or figure layout.
-
-The installed Stata license had expired, so the do-files could not be run
-end to end here. The input helper was run against the private inputs and
-key benchmark slopes were checked against the final R CSVs. This ZIP contains
-code only. Keep the historical licensed spread data and any event-level or
-daily intermediate files that contain them in the private replication copy.
